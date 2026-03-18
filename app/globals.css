@@ -1,0 +1,202 @@
+/* ═══════════════════════════════════════════════════════════════
+   GOOSI INDUSTRY — Global Styles
+   Primary: Red #D01010  |  Black #1A1A1A  |  White #FAFAFA
+   ═══════════════════════════════════════════════════════════════ */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+:root {
+  --font-cormorant: 'Cormorant Garamond';
+  --font-jakarta:   'Plus Jakarta Sans';
+  --brand-red:      #D01010;
+  --brand-red-d:    #A80D0D;
+  --brand-black:    #1A1A1A;
+}
+
+*,*::before,*::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: #FAFAFA;
+  color: #1A1A1A;
+  font-family: var(--font-jakarta), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+.font-display { font-family: var(--font-cormorant), Georgia, serif; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: #f3f3f3; }
+::-webkit-scrollbar-thumb { background: #D01010; border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: #A80D0D; }
+
+/* Selection */
+::selection { background: #FFD5D5; color: #1A1A1A; }
+
+/* Skeleton loader */
+.skeleton {
+  background: linear-gradient(90deg, #efefef 25%, #f8f8f8 50%, #efefef 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* ─── Smooth image load ─── */
+img { transition: opacity 0.3s ease; }
+
+@layer components {
+
+  /* ────────────────────── BUTTONS ────────────────────── */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2
+           px-6 py-3 bg-brand-black text-white
+           font-sans font-semibold text-sm tracking-wide
+           transition-all duration-200
+           hover:bg-brand-red active:scale-[0.98]
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  /* btn-gold is aliased to btn-red for backwards-compat */
+  .btn-gold, .btn-red {
+    @apply inline-flex items-center justify-center gap-2
+           px-6 py-3 bg-brand-red text-white
+           font-sans font-semibold text-sm tracking-wide
+           transition-all duration-200
+           hover:bg-brand-red-d active:scale-[0.98]
+           shadow-md shadow-brand-red/30
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2
+           px-6 py-3 border-2 border-brand-black text-brand-black
+           font-sans font-semibold text-sm tracking-wide
+           transition-all duration-200
+           hover:bg-brand-black hover:text-white;
+  }
+  .btn-outline-red {
+    @apply inline-flex items-center justify-center gap-2
+           px-6 py-3 border-2 border-brand-red text-brand-red
+           font-sans font-semibold text-sm tracking-wide
+           transition-all duration-200
+           hover:bg-brand-red hover:text-white;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2
+           px-4 py-2 text-brand-mid font-sans font-medium text-sm
+           transition-all duration-200
+           hover:text-brand-black hover:bg-brand-sand;
+  }
+  .btn-white {
+    @apply inline-flex items-center justify-center gap-2
+           px-6 py-3 bg-white text-brand-black
+           font-sans font-semibold text-sm tracking-wide
+           transition-all duration-200
+           hover:bg-brand-red hover:text-white;
+  }
+
+  /* ────────────────────── INPUTS ────────────────────── */
+  .input-field {
+    @apply w-full px-4 py-3 bg-white border border-brand-pale
+           text-brand-black text-sm font-sans
+           focus:outline-none focus:border-brand-red
+           focus:ring-2 focus:ring-brand-red/20
+           placeholder:text-brand-light transition-colors duration-200;
+  }
+  .select-field {
+    @apply w-full px-4 py-3 bg-white border border-brand-pale
+           text-brand-black text-sm font-sans
+           focus:outline-none focus:border-brand-red
+           appearance-none cursor-pointer transition-colors duration-200;
+  }
+  .textarea-field {
+    @apply w-full px-4 py-3 bg-white border border-brand-pale
+           text-brand-black text-sm font-sans
+           focus:outline-none focus:border-brand-red
+           focus:ring-2 focus:ring-brand-red/20
+           resize-none transition-colors duration-200;
+  }
+
+  /* ────────────────────── BADGES ────────────────────── */
+  .badge {
+    @apply inline-flex items-center gap-1 px-2.5 py-1
+           text-xs font-semibold tracking-wide;
+  }
+  .badge-red    { @apply badge bg-brand-red-l text-brand-red; }
+  .badge-gold   { @apply badge bg-brand-red-l text-brand-red; }  /* alias */
+  .badge-dark   { @apply badge bg-brand-black text-white; }
+  .badge-sand   { @apply badge bg-brand-sand text-brand-slate; }
+  .badge-green  { @apply badge bg-emerald-50  text-emerald-700 border border-emerald-200; }
+  .badge-amber  { @apply badge bg-amber-50    text-amber-700   border border-amber-200; }
+  .badge-rose   { @apply badge bg-red-50      text-red-700     border border-red-200; }
+  .badge-blue   { @apply badge bg-blue-50     text-blue-700    border border-blue-200; }
+  .badge-violet { @apply badge bg-violet-50   text-violet-700  border border-violet-200; }
+  .badge-cyan   { @apply badge bg-cyan-50     text-cyan-700    border border-cyan-200; }
+
+  /* ────────────────────── LAYOUT ────────────────────── */
+  .section       { @apply py-20 lg:py-28; }
+  .section-sm    { @apply py-12 lg:py-16; }
+  .container-wrap { @apply max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-12; }
+
+  /* ────────────────────── TYPOGRAPHY ────────────────── */
+  .section-eyebrow {
+    @apply text-xs font-semibold tracking-[0.2em] uppercase
+           text-brand-red mb-3;
+  }
+  .section-heading {
+    @apply font-display font-light text-4xl lg:text-6xl
+           text-brand-black leading-[1.05];
+  }
+  .section-subheading {
+    @apply text-brand-mid text-base lg:text-lg leading-relaxed mt-4;
+  }
+
+  /* ────────────────────── ADMIN ────────────────────── */
+  .admin-nav-item {
+    @apply flex items-center gap-3 px-4 py-3
+           text-sm font-medium text-white/50
+           transition-all duration-200 rounded-sm
+           hover:text-white hover:bg-white/5 cursor-pointer;
+  }
+  .admin-nav-item.active {
+    @apply text-white bg-white/10 border-l-2 border-brand-red;
+  }
+
+  /* ────────────────────── TABLE ────────────────────── */
+  .data-table { @apply w-full border-collapse; }
+  .data-table th {
+    @apply text-left text-xs font-semibold tracking-[0.1em] uppercase
+           text-brand-mid px-4 py-3 border-b border-brand-pale
+           bg-brand-cream/50;
+  }
+  .data-table td {
+    @apply px-4 py-4 text-sm text-brand-black border-b border-brand-pale/60;
+  }
+  .data-table tbody tr { @apply transition-colors hover:bg-brand-cream/60; }
+
+  /* ────────────────────── PRODUCT CARD ────────────────── */
+  .product-card-img {
+    @apply overflow-hidden bg-brand-sand;
+  }
+  .product-card-img img {
+    @apply w-full h-full object-cover transition-transform duration-700 ease-out;
+  }
+  .group:hover .product-card-img img { @apply scale-105; }
+}
+
+/* ── Red hover underline animation ── */
+.red-line {
+  position: relative;
+  display: inline-block;
+}
+.red-line::after {
+  content: '';
+  position: absolute;
+  bottom: -2px; left: 0;
+  width: 0; height: 2px;
+  background: var(--brand-red);
+  transition: width 0.3s ease;
+}
+.red-line:hover::after { width: 100%; }
